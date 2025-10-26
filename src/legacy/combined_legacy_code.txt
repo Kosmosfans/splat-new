@@ -1,0 +1,1469 @@
+
+
+./index.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>RF Reconstruction</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8"/>
+  <link rel="shortcut icon" href="#" />
+
+  <link href="src/style.css" rel="stylesheet" type="text/css">
+
+  <script type="module" src="src/main.js"></script>
+</head>
+
+<body>
+<div id="root"></div>
+
+<div id="module_menu">
+  <button class="button module" id="btn_1" title="river side"><svg class="svg-icon" viewBox="0 0 24 24" focusable="false"><g> <path d="M5,2c.82.82,5.61,2.88,6,18,0,.65,0,1.31,0,2h3C14,2.12,7,2,5,2ZM19,5a7,7,0,0,0-5.56,3,16.3,16.3,0,0,1,1.12,4C15.74,6.79,18.39,5.61,19,5ZM2,9c.77.77,4.72,3.09,5,12,0,.32,0,.66,0,1h3C10,13.52,7.5,9.22,2,9ZM22,9c-2,0-7,2.25-7,13h3C18,13,21.12,9.88,22,9Z"></path>  </g></svg></button>
+  <button class="button module" id="btn_2" title="dock"><svg class="svg-icon" viewBox="0 0 512 512" focusable="false"> <g> <path class="st0" d="M464.44,297.311V162.119h-65.106V74.496h-80.098l-16.44,87.624h-81.204l-14.243,96.187L25.09,225.169 c-8.056-1.473-16.253,1.823-21.052,8.477c-4.816,6.646-5.361,15.459-1.434,22.658l80.674,147.915 c11.188,20.515,32.693,33.285,56.068,33.285H468.29c16.315,0,30.013-12.31,31.742-28.532L512,297.311H464.44z M319.86,245.981 h-37.555v-37.548h37.555V245.981z M413.733,245.981h-37.556v-37.548h37.556V245.981z"></path> </g> </svg></button>
+  <button class="button module" id="btn_3" title="small park"><svg class="svg-icon" viewBox="0 0 288 288" focusable="false"><g> <path d="M278.104,65.718L175.456,40.445L278.13,14.777c4.019-1.005,6.461-5.077,5.457-9.096c-1.006-4.018-5.161-6.456-9.179-5.457 L168.978,26.561V25c0-4.143-3.191-7.5-7.334-7.5h-34.666c-4.143,0-8,3.357-8,7.5v1.561L13.88,0.224 C9.862-0.775,5.915,1.663,4.909,5.681c-1.004,4.019,1.501,8.091,5.52,9.096l102.705,25.668L10.502,65.718 c-4.022,0.99-6.472,5.054-5.481,9.075c0.842,3.42,3.909,5.709,7.28,5.709c0.594,0,0.948-0.071,1.551-0.22l105.126-25.944V65.5 h-15.917c-2.81,0-5.383,1.57-6.669,4.068c-1.285,2.498-1.067,5.505,0.566,7.791l11.786,16.5c0.323,0.453,0.697,1.058,1.103,1.422 L97.889,221.5H78.311c-4.143,0-8.333,2.957-8.333,7.1v52.801c0,4.143,4.19,7.1,8.333,7.1h132c4.143,0,6.667-2.957,6.667-7.1V228.6 c0-4.143-2.524-7.1-6.667-7.1h-19.578L178.775,95.282c0.406-0.364,0.781-0.869,1.104-1.322l11.785-16.55 c1.633-2.286,1.851-5.318,0.565-7.816c-1.286-2.498-3.859-4.093-6.669-4.093h-16.583V54.338l105.457,25.944 c0.603,0.148,1.247,0.22,1.84,0.22c3.371-0.001,6.455-2.289,7.297-5.709C284.562,70.772,282.126,66.708,278.104,65.718z M172.978,173c0,4.142-3.358,7.5-7.5,7.5h-43c-4.142,0-7.5-3.358-7.5-7.5v-17c0-4.142,3.358-7.5,7.5-7.5h43 c4.142,0,7.5,3.358,7.5,7.5V173z"></path> </g></svg></button>
+</div>
+
+</body>
+</html>
+
+
+./vite.config.mjs
+import glsl from 'vite-plugin-glsl';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+    plugins: [glsl()]
+});
+
+./.gitignore
+# Project exclude paths
+/node_modules/
+
+
+./package.json
+{
+  "name": "splat",
+  "version": "1.0.0",
+  "description": "RF reconstruction",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "focus",
+  "license": "ISC",
+  "dependencies": {
+    "@pmndrs/vanilla": "^1.16.0",
+    "camera-controls": "^2.8.3",
+    "three": "^0.164.1",
+    "vite": "^5.2.12",
+    "vite-plugin-glsl": "^1.3.0"
+  }
+}
+
+
+./src/config/resourceList.json
+[
+  {
+    "id": "splat1",
+    "type": "splat",
+    "url": "/models/gs_grassfield4.splat"
+  },
+  {
+    "id": "splat2",
+    "type": "splat",
+    "url": "/models/gs_dock.splat"
+  },
+  {
+    "id": "splat3",
+    "type": "splat",
+    "url": "/models/gs_beacon.splat"
+  },
+  {
+    "id": "drone",
+    "type": "gltf",
+    "url": "/models/drone.glb"
+  },
+  {
+    "id": "terrain1",
+    "type": "gltf",
+    "url": "/models/terrain1.glb"
+  },
+  {
+    "id": "terrain2",
+    "type": "gltf",
+    "url": "/models/terrain2.glb"
+  }
+]
+
+./src/config/moduleInfo.js
+import { setupDroneHoveringModule, setupDummyModule, setupTerrainScanModule } from "../modules/setup";
+
+export default {
+    module_splat1: { loader: setupDroneHoveringModule },
+    module_splat2: { loader: setupTerrainScanModule },
+    module_splat3: { loader: setupDummyModule }
+}
+
+./src/config/btnScenarioBind.json
+{
+  "btn_1": "splat1",
+  "btn_2": "splat2",
+  "btn_3": "splat3"
+}
+
+./src/config/scenarioCameraBind.json
+{
+  "splat1": {
+    "px": 1.03,
+    "py": 4.58,
+    "pz": 5.13,
+    "tx": 0,
+    "ty": 0,
+    "tz": 0
+  },
+  "splat2": {
+    "px": -6.08,
+    "py": 5.77,
+    "pz": 5.90,
+    "tx": 0,
+    "ty": 0,
+    "tz": 0
+  },
+  "splat3": {
+    "px": -1.05,
+    "py": 1.35,
+    "pz": 5.96,
+    "tx": 0,
+    "ty": -0.5,
+    "tz": 0
+  }
+}
+
+./src/config/scenarioInfo.json
+[
+  {
+    "id": "splat1",
+    "splat_id": "splat1"
+  },
+  {
+    "id": "splat2",
+    "splat_id": "splat2"
+  },
+  {
+    "id": "splat3",
+    "splat_id": "splat3"
+  }
+]
+
+./src/utils/GltfLoader.js
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+
+export default class GltfLoader {
+    constructor() {
+        if (!GltfLoader._instance) GltfLoader._instance = this;
+        this.setup();
+        return this;
+    }
+
+    setup() {
+        const dracoLoader = new DRACOLoader();
+
+        // copy draco scripts to public folder so draco decompression will be running in a web worker
+        // Any files you put in the public folder are served "as-is" by your development server and are
+        // directly accessible from the root of your website. If you place the Draco files in public/draco/,
+        // they will be available at http://your-site.com/draco/
+        dracoLoader.setDecoderPath("/draco/");
+
+        this.gltfLoader = new GLTFLoader();
+        this.gltfLoader.setDRACOLoader(dracoLoader);
+    }
+
+    async loadAsync(url) {
+        return this.gltfLoader.loadAsync(url);
+    }
+
+    load(url, onload) {
+        this.gltfLoader.load(url, onload);
+    }
+}
+
+./src/utils/math.js
+export function range(a) {
+    return [...Array(a).keys()];
+}
+
+export function rand(a = 0, b = 1) {
+    return a + Math.random() * (b - a);
+}
+
+export function sample(boundary) {
+    return {
+        x: rand(boundary.x_min, boundary.x_max),
+        z: rand(boundary.z_min, boundary.z_max)
+    };
+}
+
+export function outside(a, min, max) {
+    return a > max || a < min;
+}
+
+export function clamp(a, min, max) {
+    return a > max ? max : (a < min ? min : a);
+}
+
+./src/main.js
+import world from "./system/World";
+
+world.init().then(() => world.start());
+
+./src/system/renderer.js
+import { ACESFilmicToneMapping, ReinhardToneMapping, WebGLRenderer } from 'three';
+import world from "./World";
+
+export default function setupRenderer() {
+    const renderer = new WebGLRenderer({ antialias: false });
+    renderer.toneMapping = ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+
+    world.container.append(renderer.domElement);
+    return renderer;
+}
+
+./src/system/scene.js
+import { Color, Scene } from 'three'
+
+export default function setupScene() {
+    const scene = new Scene();
+    scene.background = new Color('#161616');
+
+    return scene
+}
+
+
+./src/system/World.js
+import setupContainer from "./container";
+import setupCamera from "./camera";
+import setupScene from "./scene";
+import setupRenderer from "./renderer";
+import setupResizer from "./resizer";
+import loadResources from "./resources";
+import scenarios from "../modules/scenarioManage";
+import setupGUI from "./gui";
+import setupEnvironment from "./environment";
+import modules from "../modules/moduleManage";
+import setupLoop from "./loop";
+import setupCameraControl from "./CameraControl";
+
+class World {
+    async init() {
+        this.container = setupContainer();
+        this.camera = setupCamera();
+        this.scene = setupScene();
+        this.renderer = setupRenderer();
+        this.loop = setupLoop();
+        this.cameraControl = setupCameraControl();
+        setupResizer();
+        setupEnvironment();
+
+        this.resources = await loadResources();
+    }
+
+    start() {
+        this.scenarios = scenarios;
+        this.modules = modules;
+        setupGUI();
+
+        this.loop.start();
+    }
+}
+
+export default new World();
+
+./src/system/CameraControl.js
+import world from "./World";
+import CameraControls from "camera-controls";
+
+import {
+    Vector2,
+    Vector3,
+    Vector4,
+    Quaternion,
+    Matrix4,
+    Spherical,
+    Box3,
+    Sphere,
+    Raycaster,
+} from 'three';
+
+const subsetOfTHREE = {
+    Vector2,
+    Vector3,
+    Vector4,
+    Quaternion,
+    Matrix4,
+    Spherical,
+    Box3,
+    Sphere,
+    Raycaster,
+};
+
+CameraControls.install({ THREE: subsetOfTHREE });
+
+class CameraControl {
+    constructor() {
+        this.cc = new CameraControls(world.camera, world.renderer.domElement);
+
+        this.cc.minDistance = 3;
+        this.cc.maxDistance = 20;
+        this.cc.azimuthRotateSpeed = 0.25;
+        this.cc.polarRotateSpeed = 0.25;
+        this.cc.dollySpeed = 2;
+    }
+
+    tick(delta) {
+        this.cc.update(delta);
+    }
+
+    setCamera(opt) {
+        this.cc.setLookAt(opt['px'], opt['py'], opt['pz'], opt['tx'], opt['ty'], opt['tz'], true).then();
+    }
+}
+
+export default function setupCameraControl() {
+    const cameraControl = new CameraControl();
+    world.loop.registerUpdatable(cameraControl);
+    return cameraControl;
+}
+
+./src/system/gui.js
+import world from "./World";
+import btnScenarioBind from "../config/btnScenarioBind.json" assert { type: "JSON" };
+import scenarioCameraBind from "../config/scenarioCameraBind.json" assert { type: "JSON" };
+
+const btnGroup = Array.from(document.getElementsByClassName('module'));
+
+export default function setupGUI() {
+    btnGroup.forEach(b => b.addEventListener('click', () => btnClicked(b.id)));
+
+    // set default scenario
+    btnGroup[0].dispatchEvent(new Event('click'));
+}
+
+function btnClicked(id) {
+    const scenarioId = btnScenarioBind[id];
+    btnGroup.forEach(b => b.id === id ? b.classList.add('selected') : b.classList.remove('selected'));
+    world.scenarios.switchScenario(scenarioId);
+    world.cameraControl.setCamera(scenarioCameraBind[scenarioId]);
+    world.modules.switchModule("module_" + scenarioId);
+}
+
+./src/system/camera.js
+import { PerspectiveCamera } from 'three'
+
+export default function setupCamera() {
+    const camera = new PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 2.5, -4);
+
+    return camera;
+}
+
+./src/system/container.js
+export default function setupContainer() {
+    return document.querySelector("#root");
+}
+
+./src/system/resources.js
+import { Splat, SplatLoader } from "@pmndrs/vanilla";
+import world from "./World";
+import resourceList from "../config/resourceList.json" assert { type: "JSON" };
+import GltfLoader from "../utils/GltfLoader";
+
+export default async function loadResources() {
+    const splats = await loadSplats();
+    const gltfs = await loadGltfs();
+    return { splats, gltfs };
+}
+
+// async function loadSplats() {
+//     const result = {};
+//     for (const resourceInfo of resourceList.filter(n => n.type === 'splat')) {
+//         result[resourceInfo.id] = await loadSplat(resourceInfo);
+//     }
+//     return result;
+// }
+
+async function loadSplats() {
+    const loader = new SplatLoader(world.renderer);
+    const result = {};
+    for (const resourceInfo of resourceList.filter(n => n.type === 'splat')) {
+        const splatData = await loader.loadAsync(resourceInfo.url,
+            () => {
+            },
+            (e) => {
+                console.log(e);
+            });
+        result[resourceInfo.id] = new Splat(splatData, world.camera);
+        // loader.load(resourceInfo.url,
+        //     (splatData) => {
+        //         console.log(splatData);
+        //         result[resourceInfo.id] = new Splat(splatData, world.camera);
+        //     },
+        //     () => {
+        //     },
+        //     (e) => {
+        //         console.log(e);
+        //     })
+    }
+    return result;
+}
+
+//
+// async function loadSplat(info) {
+//     const splat = await splatLoader.loadAsync(info.url);
+//     // const splat = splatLoader.load
+//     // return new Splat(splat, world.camera, {toneMapped:true, alphaTest: 0.05 });
+//     return new Splat(splat, world.camera);
+// }
+
+async function loadGltfs() {
+    const loader = new GltfLoader();
+    const result = {};
+    for (const resourceInfo of resourceList.filter(n => n.type === 'gltf')) {
+        const gltf = await loader.loadAsync(resourceInfo.url);
+        result[resourceInfo.id] = gltf.scene.children[0];
+    }
+    return result;
+}
+
+./src/system/loop.js
+import world from "./World";
+import { Clock } from "three";
+
+class Loop {
+    constructor() {
+        this.clock = new Clock();
+        this.updatables = new Set();
+    }
+
+    start() {
+        world.renderer.setAnimationLoop(() => this.tick());
+    }
+
+    registerUpdatable(obj) {
+        if (!obj["tick"]) throw new Error("Object not updatable!");
+        this.updatables.add(obj);
+    }
+
+    removeUpdatable(obj) {
+        this.updatables.delete(obj);
+    }
+
+    tick() {
+        const delta = this.clock.getDelta();
+        this.updatables.forEach(a => a['tick'](delta));
+
+        world.renderer.render(world.scene, world.camera);
+    }
+}
+
+export default function setupLoop() {
+    return new Loop();
+}
+
+
+
+./src/system/environment.js
+import { AmbientLight, DirectionalLight } from "three";
+import world from "./World.js";
+
+export default function setupEnvironment() {
+    const ambientLight = new AmbientLight("white", 1.2);
+    world.scene.add(ambientLight);
+
+    const directionalLight = new DirectionalLight("white", 10.8);
+    directionalLight.position.set(130, 150, 100);
+    world.scene.add(directionalLight);
+}
+
+./src/system/resizer.js
+import world from "./World";
+
+export default function setupResizer() {
+    window.addEventListener('resize', () => setSize(world.container, world.camera, world.renderer));
+    window.dispatchEvent(new Event('resize'));
+}
+
+const setSize = (container, camera, renderer) => {
+    camera.type === 'OrthographicCamera' ? setOrthographicCamera(camera, container) : setPerspectiveCamera(camera, container);
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    // TODO
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+}
+
+const setOrthographicCamera = (camera, container) => {
+    camera.left = -container.clientWidth / 2;
+    camera.right = container.clientWidth / 2;
+    camera.top = container.clientHeight / 2;
+    camera.bottom = -container.clientHeight / 2;
+}
+
+const setPerspectiveCamera = (camera, container) => {
+    camera.aspect = container.clientWidth / container.clientHeight;
+}
+
+
+
+
+./src/style.css
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+
+    text-align: center;
+    font-size: 12px;
+    font-family: monospace;
+
+    /* color text */
+    color: #444;
+}
+
+#root {
+    position: fixed;
+    outline: none;
+    width: 100%;
+    height: 100%;
+
+    background-color: #000;
+}
+
+.separation {
+    position: relative;
+    border: none;
+    width: 16px;
+    height: 16px;
+    visibility: hidden;
+}
+
+/* buttons */
+
+#module_menu {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    /*border: 1px white solid;*/
+}
+
+#function_menu {
+    position: absolute;
+    top: 140px;
+    left: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    visibility: hidden;
+}
+
+#camera_menu {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    visibility: hidden;
+    /*border: 1px white solid;*/
+}
+
+.button {
+    position: relative;
+    border: none;
+    width: 24px;
+    height: 24px;
+    margin-right: -2px;
+
+    font-size: 10px;
+
+    color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 3px;
+    transition: background .3s;
+}
+.button2 {
+    position: relative;
+    border: none;
+    width: 80px;
+    height: 12px;
+    padding-top: 0;
+    padding-left: 4px;
+    margin-top: 3px;
+
+    font-family: Tahoma, serif;
+    font-size: 8px;
+    text-align: left;
+
+    color: #909090;
+    background: rgba(255, 255, 255, 0);
+    border-radius: 1px;
+    transition: background .3s;
+}
+.button:hover {
+    color: #181818;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.button2:hover {
+    color: #181818;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.button:active {
+    top: 0.08em;
+}
+
+.button2:active {
+    top: 0.08em;
+}
+
+.selected {
+    color: #181818;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.svg-icon {
+    pointer-events: none;
+    padding-top: 3px;
+    fill: currentColor;
+}
+
+.svg-label {
+    position: relative;
+    vertical-align: bottom;
+    padding-bottom: 5px;
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+
+    fill: rgba(255, 255, 255, 0.1);
+}
+
+.slider {
+    -webkit-appearance: none;  /* Override default CSS styles */
+    appearance: none;
+    width: 78px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+    opacity: 0.7;
+    -webkit-transition: .2s; /* 0.2 seconds transition on hover */
+    transition: opacity .2s;
+}
+.slider:hover {
+    opacity: 1;
+}
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none; /* Override default look */
+    appearance: none;
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, .6);
+    cursor: pointer;
+}
+
+
+./src/shaders/scanline/scanline.frag
+#include ../lib/noise.glsl;
+#include ../lib/psrd.glsl;
+
+uniform float uTime;
+varying vec2 vUv;
+
+const float PI = 3.14159;
+const vec3 col = vec3(0.2, 0.9, 0.2);
+
+void main() {
+    vec2 uv = vec2(vUv.x * 2. - 1., 1. - vUv.y);
+//    if (abs(uv.x) > uv.y) discard;
+
+    // distortion
+    //    uv.x /= uv.y;
+
+    float noise = psrd_fbm(vec2(uv.x * 3., uv.y * 4.), uTime * 0.1);
+    noise *= noise * noise;
+    float bg = noise * 0.02 + 0.05;
+
+    // scan effect
+    float s = (fract(-vUv.y * 0.5 - uTime * 0.75) - 0.5) * 2.;
+    s = clamp(s - 0.5, 0., 1.) * 0.2;
+
+    // fade
+    float fade = uv.y;
+
+    gl_FragColor = vec4(col * (bg + s) * fade, 1.0);
+}
+
+./src/shaders/scanline/scanlineMaterial.js
+import { AdditiveBlending, DoubleSide, ShaderMaterial } from "three";
+
+import v_scanline from "./scanline.vert";
+import f_scanline from "./scanline.frag";
+
+export function createScanlineMaterial() {
+    return new ShaderMaterial({
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: v_scanline,
+        fragmentShader: f_scanline,
+        transparent: true,
+        blending: AdditiveBlending,
+        side: DoubleSide,
+    });
+}
+
+./src/shaders/scanline/scanline.vert
+varying vec2 vUv;
+
+void main() {
+
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+
+    vUv = uv;
+}
+
+./src/shaders/propeller/propellerMaterial.js
+import { AdditiveBlending, DoubleSide, ShaderMaterial } from "three";
+
+import v_propeller from "./propeller.vert";
+import f_propeller from "./propeller.frag";
+
+export function createPropellerMaterial() {
+    return new ShaderMaterial({
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: v_propeller,
+        fragmentShader: f_propeller,
+        transparent: true,
+        blending: AdditiveBlending,
+        // depthTest: false,
+        side: DoubleSide,
+    });
+}
+
+./src/shaders/propeller/propeller.frag
+#include ../lib/noise.glsl;
+
+uniform float uTime;
+varying vec2 vUv;
+
+const float PI = 3.14159;
+
+void main() {
+    vec2 uv = vUv * 2. - 1.;
+    float r = length(uv);
+
+    // -pi ~ pi
+    float theta = atan(uv.y, uv.x);
+
+    // rotation jitter
+    //    theta += noise(vec2(uTime, uTime-0.378)) * 0.35;
+
+    // propeller rotation
+    theta += uTime * 25.0;
+
+    // -1 ~ 1
+    theta = fract(theta / PI);
+
+    float arc = 1.0 - abs(abs(theta) - 0.5);
+
+    // arc blur jitter
+    //    arc += noise(vec2(r * 20., uTime * 20.0)) * 0.02 - 0.01;
+
+    float blur = smoothstep(0.9 - r * r * 0.1, 1.0, arc) * 0.3;
+
+    float ring = smoothstep(0.85, 1.0, r) * 0.2;
+    vec3 color = vec3(blur + ring);
+    gl_FragColor = vec4(color, 0.85);
+}
+
+./src/shaders/propeller/propeller.vert
+varying vec2 vUv;
+
+void main() {
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+
+    vUv = uv;
+}
+
+./src/shaders/terrain/terrainMaterial.js
+import { AdditiveBlending, ShaderMaterial } from "three";
+
+import v_terrain from "./terrain.vert";
+import f_terrain_scanline from "./terrain_scanline.frag";
+import f_terrain_spotlight from "./terrain_spotlight.frag";
+
+export function createTerrainMaterial(opt) {
+    return new ShaderMaterial({
+        uniforms: {
+            uDronePositions: { value: [] },
+            uTerrainHeight: { value: [0, 0, 0] },
+            uTime: { value: 0 }
+        },
+        vertexShader: v_terrain,
+        fragmentShader: f_terrain_spotlight,
+        transparent: true,
+        blending: AdditiveBlending,
+        wireframe: opt['wireframe'] ? opt['wireframe'] : false,
+        depthTest: false
+    });
+}
+
+export function createTerrainMaterialForScanner() {
+    return new ShaderMaterial({
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: v_terrain,
+        fragmentShader: f_terrain_scanline,
+        transparent: true,
+        blending: AdditiveBlending,
+        depthTest: false,
+    })
+}
+
+./src/shaders/terrain/terrain_spotlight.frag
+#include ../lib/noise.glsl;
+
+uniform vec3 uDronePositions[3];
+uniform float uTerrainHeight[3];
+uniform float uTime;
+varying vec3 vPosition;
+
+const vec3 COLORS[3] = vec3[3](vec3(0.99, 0.3, 0.1), vec3(0.3, 0.99, 0.1), vec3(0.2, 0.3, 0.99));
+const float SCAN_ANGLE = 0.43;
+
+void main() {
+    vec3 col = vec3(0.);
+
+    // spotlight effect
+    for (int i = 0; i < 3; i++) {
+        float relativeHeight = uDronePositions[i].y - uTerrainHeight[i];
+        if (relativeHeight <= 0.) continue;
+
+        vec3 projectPos = vec3(uDronePositions[i].x, uTerrainHeight[i], uDronePositions[i].z);
+        float d = distance(vPosition, projectPos);
+        float angle = atan(d, relativeHeight);
+
+        float strength = smoothstep(SCAN_ANGLE, 0., angle);
+        float noise = fbm(vec3(vPosition.x * 72.345, vPosition.z * 71., uTime * 2.));
+        col += COLORS[i] * strength * (.5 + noise * .5);
+    }
+
+    gl_FragColor = vec4(col, 1.0);
+}
+
+./src/shaders/terrain/terrain.vert
+varying vec3 vPosition;
+
+void main() {
+
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+
+    vPosition = position.xyz;
+}
+
+./src/shaders/terrain/terrain_scanline.frag
+#include ../lib/noise.glsl;
+
+uniform float uTime;
+varying vec3 vPosition;
+
+const float LINE_WIDTH = 0.01;
+const float CYCLE_LEN = 4.;
+const float SCAN_RANGE = 2.2;
+const vec3 COLOR = vec3(0.2, 0.9, 0.2);
+
+void main() {
+    //float epoch = floor(uTime / CYCLE_LEN);
+    float time = mod(uTime, CYCLE_LEN);
+    float scanPosition = SCAN_RANGE * (time / CYCLE_LEN - 0.5);
+
+    // main scanline
+    float distanceToLineCenter = abs(vPosition.x - scanPosition);
+    float widthVariation = abs(fbm(vec2(vPosition.z * 90., uTime * .5))) * LINE_WIDTH * 1.;
+    float line = smoothstep(clamp(LINE_WIDTH - widthVariation, 0., 1.), 0., distanceToLineCenter);
+    line *= line;
+
+    // fade out
+    float d = vPosition.x - scanPosition;
+    float fade = d > 0. ? 0. : smoothstep(-.3, 0., d) * 0.2;
+
+    gl_FragColor = vec4(COLOR * (line + fade), 1.0);
+}
+
+./src/shaders/lib/noise.glsl
+#define NUM_NOISE_OCTAVES 5
+
+float hash(float p) {
+    p = fract(p * 0.011);
+    p *= p + 7.5;
+    p *= p + p;
+    return fract(p);
+}
+
+float hash(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.13);
+    p3 += dot(p3, p3.yzx + 3.333);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float noise(vec2 x) {
+    vec2 i = floor(x);
+    vec2 f = fract(x);
+
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+}
+
+float noise(vec3 x) {
+    const vec3 step = vec3(110, 241, 171);
+
+    vec3 i = floor(x);
+    vec3 f = fract(x);
+
+    float n = dot(i, step);
+
+    vec3 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix( hash(n + dot(step, vec3(0, 0, 0))), hash(n + dot(step, vec3(1, 0, 0))), u.x),
+    mix( hash(n + dot(step, vec3(0, 1, 0))), hash(n + dot(step, vec3(1, 1, 0))), u.x), u.y),
+    mix(mix( hash(n + dot(step, vec3(0, 0, 1))), hash(n + dot(step, vec3(1, 0, 1))), u.x),
+    mix( hash(n + dot(step, vec3(0, 1, 1))), hash(n + dot(step, vec3(1, 1, 1))), u.x), u.y), u.z);
+}
+
+float fbm(vec2 x) {
+    float v = 0.0;
+    float amp = 0.5;
+    vec2 shift = vec2(100);
+    for (int i = 0; i < NUM_NOISE_OCTAVES; ++i) {
+        v += amp * noise(x);
+        x = x * 2.0 + shift;
+        amp *= 0.5;
+    }
+    return v;
+}
+
+float fbm(vec3 x) {
+    float v = 0.0;
+    float a = 0.5;
+    vec3 shift = vec3(100);
+    for (int i = 0; i < NUM_NOISE_OCTAVES; ++i) {
+        v += a * noise(x);
+        x = x * 2.0 + shift;
+        a *= 0.5;
+    }
+    return v;
+}
+
+
+./src/shaders/lib/rotation.glsl
+vec2 rotate(vec2 v, float a) {
+    float s = sin(a);
+    float c = cos(a);
+    mat2 m = mat2(c, s, -s, c);
+    return m * v;
+}
+
+./src/shaders/lib/psrd.glsl
+// psrdnoise2.glsl, version 2021-12-02
+// Copyright (c) 2021 Stefan Gustavson and Ian McEwan
+// (stefan.gustavson@liu.se, ijm567@gmail.com)
+//
+// Available for download from Github:
+// https://github.com/stegu/psrdnoise/
+//
+// Published under the MIT license, see:
+// https://opensource.org/licenses/MIT
+//
+// tutorial:
+// https://stegu.github.io/psrdnoise/2d-tutorial/2d-psrdnoise-tutorial-01.html
+
+// returen value
+// 1st component : noise value itself
+// 2nd and 3rd components : vector of noise gradient of that point
+vec3 psrdnoise(vec2 x, vec2 period, float alpha)
+{
+    // 2) Transform input point to find simplex "base" i0
+    vec2 uv = vec2(x.x + x.y * 0.5, x.y);
+    vec2 i0 = floor(uv), f0 = fract(uv);
+
+    // 3) Enumerate simplex corners and transform back
+    float cmp = step(f0.y, f0.x);
+    vec2 o1 = vec2(cmp, 1.0 - cmp);
+    vec2 i1 = i0 + o1, i2 = i0 + 1.0;
+    vec2 v0 = vec2(i0.x - i0.y * 0.5, i0.y);
+    vec2 v1 = vec2(v0.x + o1.x - o1.y * 0.5, v0.y + o1.y);
+    vec2 v2 = vec2(v0.x + 0.5, v0.y + 1.0);
+
+    // 4) Compute distances to corners before we wrap them
+    vec2 x0 = x - v0, x1 = x - v1, x2 = x - v2;
+    vec3 iu, iv, xw, yw;
+
+    // 5),6) wrap to period and adjust i0, i1, i2 accordingly
+    if (any(greaterThan(period, vec2(0.0)))) {
+        xw = vec3(v0.x, v1.x, v2.x); yw = vec3(v0.y, v1.y, v2.y);
+        if (period.x > 0.0)
+        xw = mod(vec3(v0.x, v1.x, v2.x), period.x);
+        if (period.y > 0.0)
+        yw = mod(vec3(v0.y, v1.y, v2.y), period.y);
+        iu = floor(xw + 0.5*yw + 0.5); iv = floor(yw + 0.5);
+    } else {
+        iu = vec3(i0.x, i1.x, i2.x); iv = vec3(i0.y, i1.y, i2.y);
+    }
+
+    // 7) Compute the hash for each of the simplex corners
+    vec3 hash = mod(iu, 289.0);
+    hash = mod((hash * 51.0 + 2.0) * hash + iv, 289.0);
+    hash = mod((hash * 34.0 + 10.0) * hash, 289.0);
+
+    // 8),9a) Generate the gradients with an optional rotation
+    vec3 psi = hash * 0.07482 + alpha;
+    vec3 gx = cos(psi); vec3 gy = sin(psi);
+    vec2 g0 = vec2(gx.x, gy.x);
+    vec2 g1 = vec2(gx.y, gy.y);
+    vec2 g2 = vec2(gx.z, gy.z);
+
+    // 10) Compute radial falloff
+    vec3 w = 0.8 - vec3(dot(x0, x0), dot(x1, x1), dot(x2, x2));
+    w = max(w, 0.0); vec3 w2 = w * w; vec3 w4 = w2 * w2;
+
+    // 11) Linear ramp along gradient (by a scalar product)
+    vec3 gdotx = vec3(dot(g0, x0), dot(g1, x1), dot(g2, x2));
+
+    // 12),13) Multiply and sum up noise terms
+    float n = dot(w4, gdotx);
+
+    // 14) Compute first order partial derivatives
+    vec3 w3 = w2 * w; vec3 dw = -8.0 * w3 * gdotx;
+    vec2 dn0 = w4.x * g0 + dw.x * x0;
+    vec2 dn1 = w4.y * g1 + dw.y * x1;
+    vec2 dn2 = w4.z * g2 + dw.z * x2;
+    vec2 gradient = (dn0 + dn1 + dn2);
+
+    // Scale the noise value to [-1,1] (empirical factor)
+    return 10.9 * vec3(n, gradient);
+}
+
+float psrd_fbm(vec2 uv, float rot) {
+    const vec2 period = vec2(0., 0.);
+    vec2 gradientSum = vec2(0.);
+    float warpFactor = 0.13;
+
+    float noise = 0.0;
+    float weight = 1.0;
+    float scale = 1.0;
+    for (float i = 0.0; i < 7.0; i++) {
+        vec3 psrd = psrdnoise(scale * uv + warpFactor * gradientSum, scale * period, scale * rot);
+        noise += psrd.x;
+        gradientSum += weight * psrd.yz;
+
+        weight *= 0.5;
+        scale *= 2.0;
+    }
+    return noise;
+}
+
+
+./src/modules/dummy/DummyModule.js
+import { Group } from "three";
+
+export default class DummyModule {
+    constructor() {
+        this._mesh = new Group();
+    }
+
+    get mesh() {
+        return this._mesh;
+    }
+
+    tick = () => {};
+}
+
+./src/modules/scan/TerrainForScanner.js
+import { Mesh } from "three";
+import { createTerrainMaterialForScanner } from "../../shaders/terrain/terrainMaterial";
+
+export default class TerrainForScanner {
+    constructor(base) {
+        this._mesh = new Mesh(base.geometry, createTerrainMaterialForScanner());
+    }
+
+    get mesh() {
+        return this._mesh;
+    }
+
+    tick(delta) {
+        this._mesh.material.uniforms.uTime.value += delta;
+    }
+}
+
+./src/modules/scan/Scanner.js
+import createScannerMesh from "./scannerMesh";
+
+export default class Scanner {
+    constructor() {
+        this._mesh = createScannerMesh();
+    }
+
+    get mesh() {
+        return this._mesh;
+    }
+
+    tick(delta) {
+        this._mesh.material.uniforms.uTime.value += delta;
+    }
+}
+
+
+./src/modules/scan/scannerMesh.js
+import { Mesh, PlaneGeometry } from "three";
+import { createScanlineMaterial } from "../../shaders/scanline/scanlineMaterial";
+
+export default function createScannerMesh() {
+    const geom = new PlaneGeometry(2, 2, 1, 1);
+    geom.translate(0, 1, 0);
+    const mesh = new Mesh(geom, createScanlineMaterial());
+    mesh.renderOrder = 3;
+    return mesh;
+}
+
+./src/modules/scan/TerrainScanModule.js
+import { rand } from "../../utils/math";
+import Scanner from "./Scanner";
+import { Group } from "three";
+
+export default class TerrainScanModule {
+    constructor(terrain, options) {
+        this.terrain = terrain;
+        this.options = options || {};
+
+        this.init();
+    }
+
+    get mesh() {
+        return this._mesh;
+    }
+
+    tick(delta) {
+        this.scannerInfo.scanner.tick(delta);
+        this.terrain.tick(delta);
+
+        this.scannerInfo.distance -= delta * 0.2;
+        this.scannerInfo.scanner.mesh.position.z = this.scannerInfo.distance;
+    }
+
+    init() {
+        this.setupConfig();
+        this.initScanner();
+        this.createMesh();
+    }
+
+    setupConfig() {
+
+    }
+
+    initScanner() {
+        this.scannerInfo = {};
+        this.scannerInfo.scanner = new Scanner();
+        this.scannerInfo.phase = rand(0, Math.PI);
+        this.scannerInfo.distance = 1;
+    }
+
+    createMesh() {
+        this._mesh = new Group();
+
+        this._mesh.add(this.terrain.mesh);
+        // this._mesh.add(this.scannerInfo.scanner.mesh);
+    }
+
+}
+
+./src/modules/drone/Drone.js
+import createDroneMesh from "./droneMesh";
+
+export default class Drone {
+    constructor() {
+        this._mesh = createDroneMesh();
+    }
+
+    get mesh() {
+        return this._mesh;
+    }
+
+    tick(delta) {
+        // update propellers
+        this._mesh.children[1].material.uniforms.uTime.value += delta;
+    }
+}
+
+./src/modules/drone/droneMesh.js
+import world from "../../system/World";
+import { CircleGeometry, Group, Mesh } from "three";
+import * as BGU from "three/addons/utils/BufferGeometryUtils.js";
+
+import { createPropellerMaterial } from "../../shaders/propeller/propellerMaterial";
+
+export default function createDroneMesh() {
+    const body = createDroneBody();
+
+    const propellers = createDronePropellers();
+    // to avoid transparent objects rendering issue
+    propellers.renderOrder = 2;
+
+    const drone = new Group();
+    drone.add(body, propellers);
+    drone.scale.multiplyScalar(0.002);
+
+    return drone;
+}
+
+function createDroneBody() {
+    return world.resources.gltfs['drone'].clone();
+}
+
+function createDronePropellers() {
+    const size = 8;
+
+    const geom1 = new CircleGeometry(size, 24);
+    geom1.rotateX(-Math.PI / 2);
+    geom1.translate(14.5, 1.5, 0);
+
+    const geom2 = new CircleGeometry(size, 24);
+    geom2.rotateX(-Math.PI / 2);
+    geom2.translate(-14.5, 1.5, 0);
+
+    const geom3 = new CircleGeometry(size, 24);
+    geom3.rotateX(-Math.PI / 2);
+    geom3.translate(0, 1.5, 14.5);
+
+    const geom4 = new CircleGeometry(size, 24);
+    geom4.rotateX(-Math.PI / 2);
+    geom4.translate(0, 1.5, -14.5);
+
+    const geom = BGU.mergeGeometries([geom1, geom2, geom3, geom4]);
+    return new Mesh(geom, createPropellerMaterial());
+}
+
+
+./src/modules/drone/DroneHoveringModule.js
+import { Group, Raycaster, Vector3 } from "three";
+import Drone from "./Drone";
+import { clamp, outside, rand, range } from "../../utils/math";
+
+export default class DroneHoveringModule {
+    constructor(terrain, options) {
+        this.terrain = terrain;
+        this.drones = [];
+        this.options = options || {};
+
+        this.init();
+    }
+
+    get mesh() {
+        return this._mesh;
+    }
+
+    tick(delta) {
+        this.drones.forEach(i => this.updateDrone(i, delta));
+        this.terrain.tick(delta, this.drones);
+    }
+
+    init() {
+        this.config();
+        this.initDrones();
+        this.createMesh();
+    }
+
+    config() {
+        this.droneBounds = this.options['bounds'] || { x_min: 0, x_max: 1, z_min: 0, z_max: 1 };
+        this.droneCount = 3;
+        this.droneLevitation = this.options['levitation'] || 0.5;
+        this.maxVerticalSpeed = this.options['max_vertical_speed'] || 0.5;
+
+        this.rayCaster = new Raycaster();
+    }
+
+    initDrones() {
+        range(this.droneCount).forEach(() => this.initDrone());
+    }
+
+    initDrone() {
+        const droneInfo = {};
+
+        droneInfo.drone = new Drone();
+        droneInfo.speed = { x: rand(-0.4, 0.4), z: rand(-0.4, 0.4) };
+
+        this.drones.push(droneInfo);
+    }
+
+    createMesh() {
+        this._mesh = new Group();
+
+        this._mesh.add(this.terrain.mesh);
+        this.drones.forEach(droneInfo => this._mesh.add(droneInfo.drone.mesh));
+    }
+
+    updateDrone(droneInfo, delta) {
+        const mesh = droneInfo.drone.mesh;
+
+        // horizontal movement
+        mesh.position.x += droneInfo.speed.x * delta;
+        droneInfo.speed.x *= outside(mesh.position.x, this.droneBounds.x_min, this.droneBounds.x_max) ? -1 : 1;
+
+        mesh.position.z += droneInfo.speed.z * delta;
+        droneInfo.speed.z *= outside(mesh.position.z, this.droneBounds.z_min, this.droneBounds.z_max) ? -1 : 1;
+
+        // vertical movement
+        droneInfo.terrainHeight = this.detectSurface(mesh.position.x, mesh.position.z);
+
+        const droneTargetHeight = droneInfo.terrainHeight + this.droneLevitation;
+        const verticalMoveAmount = droneTargetHeight - mesh.position.y;
+        const limit = this.maxVerticalSpeed * delta;
+        mesh.position.y += clamp(verticalMoveAmount, -limit, limit);
+
+        droneInfo.drone.tick(delta);
+    }
+
+    detectSurface(x, z) {
+        const ro = new Vector3(x, 10, z);
+        const rd = new Vector3(0, -1, 0);
+        this.rayCaster.set(ro, rd);
+        const intersects = this.rayCaster.intersectObject(this.terrain.mesh);
+
+        return intersects.length ? intersects[0].point.y : 0;
+    }
+}
+
+
+./src/modules/drone/TerrainForDrone.js
+import { Mesh } from "three";
+import { createTerrainMaterial } from "../../shaders/terrain/terrainMaterial";
+
+export default class TerrainForDrone {
+    constructor(base, cfg = {}) {
+        this._mesh = new Mesh(base.geometry, createTerrainMaterial(cfg));
+        this._mesh.renderOrder = 3;
+    }
+
+    get mesh() {
+        return this._mesh;
+    }
+
+    tick(delta, drones) {
+        [0, 1, 2].forEach(i => this._mesh.material.uniforms.uDronePositions.value[i] = drones[i].drone.mesh.position);
+        [0, 1, 2].forEach(i => this._mesh.material.uniforms.uTerrainHeight.value[i] = drones[i].terrainHeight);
+        this._mesh.material.uniforms.uTime.value += delta;
+    }
+}
+
+./src/modules/scenarioManage.js
+import world from "../system/World";
+import SCENARIO_INFO from "../config/scenarioInfo.json" assert { type: "JSON" };
+
+let currentScenario = null;
+const meshes = {};
+
+function addMesh(id, mesh) {
+    if (!meshes[id]) meshes[id] = [];
+    meshes[id].push(mesh);
+}
+
+function switchScenario(id) {
+    if (!currentScenario) setupScenarios();
+    if (!meshes[id] || id === currentScenario) return;
+
+    closeCurrent();
+    meshes[id].forEach(m => world.scene.add(m));
+    currentScenario = id;
+}
+
+function closeCurrent() {
+    if (!currentScenario) return;
+    meshes[currentScenario].forEach(m => world.scene.remove(m));
+}
+
+function setupScenarios() {
+    SCENARIO_INFO.forEach(item => addMesh(item.id, world.resources.splats[item["splat_id"]]));
+}
+
+export default {
+    switchScenario
+}
+
+
+./src/modules/setup.js
+import DroneHoveringModule from "./drone/DroneHoveringModule";
+import TerrainForDrone from "./drone/TerrainForDrone";
+import world from "../system/World";
+import TerrainForScanner from "./scan/TerrainForScanner";
+import TerrainScanModule from "./scan/TerrainScanModule";
+import DummyModule from "./dummy/DummyModule";
+
+export function setupDummyModule() {
+    return new DummyModule();
+}
+
+export function setupDroneHoveringModule() {
+    const terrain = new TerrainForDrone(world.resources.gltfs['terrain1']);
+
+    const cfg = {
+        levitation: 0.3,
+        bounds: { x_min: -0.8, x_max: 0.8, z_min: -0.8, z_max: 0.8 }
+    }
+    return new DroneHoveringModule(terrain, cfg);
+}
+
+export function setupTerrainScanModule() {
+    const terrain = new TerrainForScanner(world.resources.gltfs['terrain2']);
+    return new TerrainScanModule(terrain);
+}
+
+./src/modules/moduleManage.js
+import world from "../system/World";
+import MODULE_LIST from "../config/moduleInfo";
+
+let currentModule = null;
+const modules = {};
+
+function switchModule(id) {
+    if (!MODULE_LIST[id] || id === currentModule) return;
+    if (!modules[id]) loadModule(id);
+
+    closeCurrent();
+    world.scene.add(modules[id].instance.mesh);
+    world.loop.registerUpdatable(modules[id].instance);
+    currentModule = id;
+}
+
+function loadModule(id) {
+    modules[id] = { instance: MODULE_LIST[id]["loader"].call() };
+}
+
+function closeCurrent() {
+    if (!currentModule) return;
+
+    world.scene.remove(modules[currentModule].instance.mesh);
+    world.loop.removeUpdatable(modules[currentModule].instance);
+    currentModule = null;
+}
+
+export default {
+    switchModule
+}
