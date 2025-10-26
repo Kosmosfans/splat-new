@@ -12,8 +12,11 @@ async function main() {
     if (await WebGPUEngine.IsSupportedAsync) {
         console.log("WebGPU is supported. Initializing engine...");
         
-        // Create the WebGPU engine
-        const engine = new WebGPUEngine(canvas);
+        // Create the WebGPU engine with retina display support
+        const engine = new WebGPUEngine(canvas, {
+            adaptToDeviceRatio: true,  // This enables device pixel ratio for retina displays
+            antialias: true
+        });
         await engine.initAsync();
 
         console.log("Engine initialized. Creating application...");

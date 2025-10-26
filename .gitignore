@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only documentation and guides
+MIGRATION_GUIDE.md
+WEBGPU_SHADER_GUIDE.md
+.github/*
