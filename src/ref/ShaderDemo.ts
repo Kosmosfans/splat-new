@@ -96,8 +96,8 @@ export class ShaderDemo {
     private propellerMaterial!: ShaderMaterial | StandardMaterial;
     private wgslMaterial!: ShaderMaterial | StandardMaterial;
     private startTime: number;
-    private geometryWidth: number = 8;  // Store geometry dimensions
-    private geometryHeight: number = 2;
+    private planeWidth: number = 8;  // Store geometry dimensions
+    private planeHeight: number = 2;
 
     constructor(scene: Scene, engine: WebGPUEngine) {
         this.startTime = performance.now();
@@ -112,6 +112,8 @@ export class ShaderDemo {
     }
 
     private createNoiseMaterial(scene: Scene): void {
+        console.time("⏱️ Noise shader compilation");
+        
         // Register noise shaders
         Effect.ShadersStore["animatedNoiseVertexShader"] = vertexShader;
         Effect.ShadersStore["animatedNoiseFragmentShader"] = fragmentShader;
@@ -127,11 +129,12 @@ export class ShaderDemo {
             
             this.noiseMaterial.setFloat("uTime", 0);
             this.noiseMaterial.setVector2("uGeometryScale", new Vector2(
-                this.geometryWidth,
-                this.geometryHeight
+                this.planeWidth,
+                this.planeHeight
             ));
             
-            console.log("✅ Noise material created");
+            console.timeEnd("⏱️ Noise shader compilation");
+            console.log("✅ Noise material created (GLSL→WGSL auto-converted)");
         } catch (error) {
             console.error("❌ Error creating noise material:", error);
             const fallback = new StandardMaterial("noiseFallback", scene);
@@ -141,6 +144,8 @@ export class ShaderDemo {
     }
 
     private createPropellerMaterial(scene: Scene): void {
+        console.time("⏱️ Propeller shader compilation");
+        
         // Register propeller shaders
         Effect.ShadersStore["propellerVertexShader"] = propellerVertexShader;
         Effect.ShadersStore["propellerFragmentShader"] = propellerFragmentShader;
@@ -166,7 +171,8 @@ export class ShaderDemo {
             this.propellerMaterial.needAlphaTesting = () => false;
 
             this.propellerMaterial.setFloat("uTime", 0);
-            console.log("✅ Propeller material created successfully");
+            console.timeEnd("⏱️ Propeller shader compilation");
+            console.log("✅ Propeller material created (GLSL→WGSL auto-converted)");
         } catch (error) {
             console.error("❌ Error creating propeller material:", error);
             const fallback = new StandardMaterial("propellerFallback", scene);
@@ -176,6 +182,7 @@ export class ShaderDemo {
     }
 
     private createWgslMaterial(scene: Scene): void {
+        console.time("⏱️ Standard material creation");
         console.log("WGSL direct creation not fully supported in current Babylon.js version");
         console.log("Using blue fallback - the GLSL auto-conversion to WGSL is the recommended approach!");
         
@@ -185,14 +192,15 @@ export class ShaderDemo {
         fallback.emissiveColor = new Color3(0.1, 0.2, 0.3);
         this.wgslMaterial = fallback;
         
-        console.log("✅ WGSL placeholder created (blue material)");
+        console.timeEnd("⏱️ Standard material creation");
+        console.log("✅ WGSL placeholder created (blue material) - INSTANT!");
     }
 
     private createDemoGeometry(scene: Scene): void {
         // Create noise plane (GLSL auto-converted)
         const noiseGround = CreateGround("noiseGround", { 
-            width: this.geometryWidth,
-            height: this.geometryHeight,
+            width: this.planeWidth,
+            height: this.planeHeight,
             subdivisions: 1
         }, scene);
         noiseGround.material = this.noiseMaterial;
@@ -211,17 +219,17 @@ export class ShaderDemo {
         
         // Create WGSL plane (native WGSL)
         const wgslGround = CreateGround("wgslGround", {
-            width: this.geometryWidth,
-            height: this.geometryHeight,
+            width: this.planeWidth,
+            height: this.planeHeight,
             subdivisions: 1
         }, scene);
         wgslGround.material = this.wgslMaterial;
         wgslGround.position.x = 5; // Position to the right
         
         console.log("✅ Demo geometry created:");
-        console.log(`- Noise plane (GLSL): ${this.geometryWidth}×${this.geometryHeight} at (-5, 0, 0)`);
+        console.log(`- Noise plane (GLSL): ${this.planeWidth}×${this.planeHeight} at (-5, 0, 0)`);
         console.log("- Propeller plane (GLSL): 2×2 at (0, 1, 0) - vertical");
-        console.log(`- WGSL plane (native): ${this.geometryWidth}×${this.geometryHeight} at (5, 0, 0)`);
+        console.log(`- WGSL plane (native): ${this.planeWidth}×${this.planeHeight} at (5, 0, 0)`);
     }
 
     public update(): void {

@@ -24,8 +24,8 @@ async function main() {
         // Create the app instance, passing the engine and canvas
         const app = new App(engine, canvas);
         
-        // Run the application
-        app.run();
+        // Run the application (now async)
+        await app.run();
 
     } else {
         console.error("WebGPU is not supported on this browser/device.");

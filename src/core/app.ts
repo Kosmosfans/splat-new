@@ -3,7 +3,8 @@ import { Color4 } from "@babylonjs/core/Maths/math.color";
 import { HemisphericLight } from "@babylonjs/core/Lights/hemisphericLight";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { Scene } from "@babylonjs/core/scene";
-import { ShaderDemo } from "./ShaderDemo";
+import { World } from "./World";
+import { worldConfig } from "./config";
 
 // Import the inspector and debug layer
 import "@babylonjs/core/Debug/debugLayer";
@@ -17,7 +18,7 @@ export class App {
     private readonly canvas: HTMLCanvasElement;
     private readonly engine: WebGPUEngine;
     private readonly scene: Scene;
-    private shaderDemo!: ShaderDemo;
+    private world!: World;
 
     /**
      * Initializes the Babylon.js application.
@@ -31,7 +32,7 @@ export class App {
     }
 
     /**
-     * Creates the main scene, camera, light, and a sample object.
+     * Creates the main scene, camera, light, and initializes the World system.
      * @returns The created scene.
      */
     private createScene(): Scene {
@@ -50,8 +51,8 @@ export class App {
         // Create a light
         new HemisphericLight("light", new Vector3(0, 1, 0), scene);
 
-        // Create our shader demo instead of a sphere
-        this.shaderDemo = new ShaderDemo(scene, this.engine);
+        // Create our World system instead of shader demo
+        this.world = new World(scene, this.engine, worldConfig);
 
         // The inspector can be opened with Ctrl+Shift+I
 
@@ -59,12 +60,15 @@ export class App {
     }
 
     /**
-     * Starts the engine's render loop.
+     * Starts the engine's render loop and initializes the World system.
      */
-    public run(): void {
+    public async run(): Promise<void> {
+        // Initialize the World system
+        await this.world.initialize();
+        
         this.engine.runRenderLoop(() => {
-            // Update our shader demo
-            this.shaderDemo.update();
+            // Update our World system
+            this.world.update();
             
             this.scene.render();
         });
@@ -72,6 +76,5 @@ export class App {
         window.addEventListener('resize', () => {
             this.engine.resize();
         });
-
     }
 }
